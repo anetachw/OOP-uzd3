@@ -15,5 +15,5 @@
 extern "C" {
     DLL_API double vidurkis(const std::vector<int>& paz);
     DLL_API double mediana(const std::vector<int>& paz);
-    bool failas_egzistuoja(const std::string &failoPavadinimas);
+    DLL_API bool failas_egzistuoja(const std::string &failoPavadinimas);
 }

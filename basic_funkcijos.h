@@ -12,7 +12,6 @@
 #include <fstream> 
 #include <random>
 #include <chrono>
-#include <vector>
 
 
 void generuoti_faila(std::string failoPavadinimas, int stud_kiekis, int nd_kiekis, std::mt19937 &mt);

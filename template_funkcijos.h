@@ -7,6 +7,7 @@
 
 #include "studentas.h"
 #include "basic_funkcijos.h"
+#include "DLLmetodai.h"
 #include <string>
 #include <iostream>
 #include <iomanip>

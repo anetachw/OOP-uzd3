@@ -6,9 +6,12 @@
 #include "list_funkcijos.h"
 #include "template_funkcijos.h"
 #include <list>
-
+#include <windows.h>
 
 int main(){
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
     std::random_device rd;
     std::mt19937 mt(rd());
 
