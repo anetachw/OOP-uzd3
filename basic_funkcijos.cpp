@@ -77,12 +77,6 @@ void generuoti_faila(std::string failoPavadinimas, int stud_kiekis, int nd_kieki
     f.close();
 }
 
-bool failas_egzistuoja(const std::string &failoPavadinimas){
-    std::ifstream f(failoPavadinimas.data());
-    return f.is_open();
-}
-
-
 void demonstracija(){
     // Zmogus z; negalima sukurti abstrakcios klases objekto
 

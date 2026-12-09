@@ -17,8 +17,6 @@
 
 void generuoti_faila(std::string failoPavadinimas, int stud_kiekis, int nd_kiekis, std::mt19937 &mt);
 
-bool failas_egzistuoja(const std::string &failoPavadinimas);
-
 int ar_skaicius(std::string tekstas, int min, int max);
 
 void rodyti_meniu(); 

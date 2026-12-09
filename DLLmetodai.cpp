@@ -2,6 +2,7 @@
 #include <numeric>
 #include <algorithm>
 #include <vector>
+#include <fstream>
 
 double vidurkis(const std::vector<int>& paz){
     if (paz.empty()){
@@ -24,4 +25,9 @@ double mediana(const std::vector<int>& paz) {
     } else {
         return (v[(n - 1) / 2] + v[n / 2]) / 2.0;
     }
+}
+
+bool failas_egzistuoja(const std::string &failoPavadinimas){
+    std::ifstream f(failoPavadinimas.data());
+    return f.is_open();
 }
