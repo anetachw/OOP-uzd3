@@ -25,10 +25,6 @@ void rodyti_meniu();
 
 void rodyti_konteineri();
 
-double vidurkis(const std::vector<int>& paz);
-
-double mediana(const std::vector<int>& paz);
-
 void demonstracija();
 
 

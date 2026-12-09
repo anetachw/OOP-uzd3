@@ -1,6 +1,7 @@
 #include "studentas.h"
 #include "basic_funkcijos.h"
 #include "template_funkcijos.h"
+#include "DLLmetodai.h"
 #include <sstream>
 #include <iomanip>
 #include <utility>
