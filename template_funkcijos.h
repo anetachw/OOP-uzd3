@@ -17,6 +17,7 @@
 #include <chrono>
 #include <vector>
 #include <array>
+#include <filesystem>
 
 
 template <typename T>
@@ -125,7 +126,8 @@ void automatine_ivestis(T &grupe, std::mt19937 &mt){
 
 template <typename T>
 void nuskaityti_faila(T &grupe, const std::string failoPavadinimas){
-    std::ifstream f(failoPavadinimas);
+    std::filesystem::path kelias = parengti_failo_kelia(failoPavadinimas);
+    std::ifstream f(kelias);
 
     if(!f.is_open()){
         std::cout << "Nepavyko atidaryti failo: " << failoPavadinimas << '\n';
@@ -183,7 +185,8 @@ void rodyti_rezultatus(const T &grupe){
 
 template <typename T>
 void rasyti_i_faila(const T &grupe, std::string failoPavadinimas){
-    std::ofstream f(failoPavadinimas);
+    std::filesystem::path kelias = parengti_failo_kelia(failoPavadinimas);
+    std::ofstream f(kelias);
 
     if (!f.is_open()) {
         std::cout << "Klaida! Nepavyko sukurti failo.\n";

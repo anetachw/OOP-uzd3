@@ -8,6 +8,27 @@
 #include <algorithm>
 
 
+std::filesystem::path gauti_darbini_aplanka(){
+    const char* profile = std::getenv("USERPROFILE");
+    std::filesystem::path bazinis = profile ? std::filesystem::path(profile) : std::filesystem::current_path();
+    std::filesystem::path aplankas = bazinis / "Documents" / "StudentuValdymoSistema";
+
+    std::error_code ec;
+    std::filesystem::create_directories(aplankas, ec);
+    return aplankas;
+}
+
+std::filesystem::path parengti_failo_kelia(const std::string& failoPavadinimas){
+    std::filesystem::path p(failoPavadinimas);
+    std::filesystem::path galutinis = p.is_absolute() ? p : (gauti_darbini_aplanka() / p);
+
+    if (galutinis.has_parent_path()) {
+        std::error_code ec;
+        std::filesystem::create_directories(galutinis.parent_path(), ec);
+    }
+    return galutinis;
+}
+
 int ar_skaicius(std::string tekstas, int min, int max){
     int skaicius;
     while(true){
@@ -50,7 +71,8 @@ void rodyti_konteineri(){
 }
 
 void generuoti_faila(std::string failoPavadinimas, int stud_kiekis, int nd_kiekis, std::mt19937 &mt){
-    std::ofstream f(failoPavadinimas);
+    std::filesystem::path kelias = parengti_failo_kelia(failoPavadinimas);
+    std::ofstream f(kelias);
     std::uniform_int_distribution<int> dist(1, 10);
 
     if (!f.is_open()) {
