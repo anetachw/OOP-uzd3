@@ -1,6 +1,6 @@
 # **Studentų valdymo sistema C++**
 
-### Įdiegimo instrukcija
+### Programos įdiegimo instrukcija
 
 Prieš kompiliuojant ir paleidžiant projektą įsitikinkite, kad jūsų kompiuteryje yra įdiegtas C++ kompiliatorius bei CMake (version 3.15) įrankiai. Jei neturite kompilatoriaus, teminale atlikite šiuos žingsnius:
 
@@ -68,6 +68,24 @@ Sėkmingai įdegus kompilatorių ir CMake galite pereiti prie programos paleidim
 
 ---
 
+### Diegimo  ir šalinimo instrukcija v3.0 (`Setup.exe`)
+1. Atsisiųskte ir paleiskite **`Setup.exe`** failą.
+2. Jei paprašys „Windows“ vartotojo abonento kontrolės, patvirtinkite diegimą su administratoriaus teisėmis.
+3. Programa įdiegiama į aplanką:
+   `C:\Program Files\VU\Vardenis-Pavardenis`
+4. Diegimo metu sukuriamos nuorodos:
+   * **Start meniu:** `VU -> Vardenis-Pavardenis`
+   * **Darbalaukis:** nuoroda į programą (jei pasirinkta diegimo metu)
+
+*Pastaba: kartu su `studentu_programa.exe` į diegimo aplanką įkeliamas `libDLLmetodai.dll` ir kitos reikalingos vykdymo bibliotekos.*
+   
+### Programos šalinimas 
+1. „Windows“ sistemoje atidarykite **Settings -> Apps -> Installed apps**.
+2. Sąraše raskite **Studentu Valdymo Sistema** ir paspauskite **Uninstall**.
+3. Patvirtinkite veiksmą – diegiklis pašalins programos failus. (Jei naudojant programą buvo sukurti atskiri duomenų failai, juos prireikus ištrinkite rankiniu būdu.)
+
+---
+
 ### Naudojimosi instrukcija
 
 Paleidus programą, terminale bus pateikiamas interaktyvus meniu. Programos eiga:
@@ -86,7 +104,8 @@ Paleidus programą, terminale bus pateikiamas interaktyvus meniu. Programos ei
     - **`5`** – Padalinti studentus į dvi kategorijas (_vargšiukus_ ir _kietiakus_).
     - **`6`** – Atlikti spartos analizę (matuojant nuskaitymo, rūšiavimo, dalijimo ir failų rašymo laiką).
     - **`7`** – Atlikti studentų dalijimo strategijų greičio analizę.
-    - **`8`** – Išvalyti esamus studentų duomenis atmintyje.
+    - **`8`** – Atlikti klasių testavimą \ demonstraciiją.
+    - **`9`** – Išvalyti esamus studentų duomenis atmintyje.
     - **`0`** – Išeiti iš programos.
 
 ---
@@ -218,8 +237,15 @@ Analizuojant `std::vector` ir `std::list` konteinerių veikimo spartą pastebimi
 ### Versija v2.0
 Šioje versijoje realizuota:
 - **Doxygen dokumentacija:** Sukurta kodo dokumentacija HTML ir LaTex formatu. Sugeneruoti failai įkelti į repozicijos katalogą `docs\`.
-- **Rule of Three**: Realizuota penkių metodų taisyklė, `Studentas` klasė papildyta perkleimo konstruktoriumi (`Studentas(Studentas&&)`) bei perkelimo priskyrimo operatoriumi (`operator=`).
+- **Rule of Five**: Realizuota penkių metodų taisyklė, `Studentas` klasė papildyta perkleimo konstruktoriumi (`Studentas(Studentas&&)`) bei perkelimo priskyrimo operatoriumi (`operator=`).
 - **Unit testai (GoogleTest):** Realizuoti vienetiniai testai `Studentas` ir `Zmogus` klasėms (`tests/test_studentas.cpp`). Testuojami konstruktoriai, destruktoriai, *Rule of Five* (kopijavimo ir perkėlimo konstruktoriai bei priskyrimo operatoriai), `galBalas()` skaičiavimai (vidurkis ir mediana), srauto operatoriai (`<<`, `>>`), polimorfizmas bei rūšiavimo komparatoriai.
+
+---
+
+### Versija v3.0
+- Sukurtas programos diegimo failas `Setup.exe`, skirtas programos įdiegimui ir šalinimui „Windows“ sistemoje.
+- Iškelta skaičiavimų ir pagalbinių metodų logika į atskirą DLL biblioteką (`libDLLmetodai.dll`) ir prijungtą prie `studentu_programa.exe`.
+- Pridėti darbinio aplanko gavimo ir kelio parengimo metodai, kurie paleidžiant programą iš `Program files` automatiškai studentų duomenųų failus įrašo \ ieško adresu: `C:\Users\Vartotojas\Documents\StudentuValdymoSistema\ `
 
 ---
 
